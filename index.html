@@ -1,0 +1,155 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Glass Bottle</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #263238 0%, #111619 100%);
+      font-family: system-ui, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Cork stopper */
+    .cork {
+      width: 36px;
+      height: 28px;
+      background: linear-gradient(90deg, #8d6e63 0%, #bcaaa4 40%, #6d4c41 100%);
+      border-radius: 4px 4px 2px 2px;
+      margin-bottom: -6px;
+      z-index: 1;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Lip / Rim */
+    .lip {
+      width: 52px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Bottle neck */
+    .neck {
+      width: 42px;
+      height: 75px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.2) 100%
+      );
+      border-left: 2px solid rgba(255, 255, 255, 0.4);
+      border-right: 2px solid rgba(255, 255, 255, 0.35);
+      margin-top: -2px;
+      z-index: 2;
+    }
+
+    /* Main bottle body */
+    .body {
+      position: relative;
+      width: 140px;
+      height: 240px;
+      margin-top: -2px;
+      border-radius: 52px 52px 22px 22px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.05) 35%,
+        rgba(255, 255, 255, 0.04) 70%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-bottom-width: 8px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 -10px 20px rgba(255, 255, 255, 0.15),
+        0 20px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Liquid inside the bottle */
+    .liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #29b6f6 0%, #0277bd 100%);
+      opacity: 0.85;
+      transition: height 0.4s ease;
+    }
+
+    /* Meniscus / top surface of the liquid */
+    .liquid::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      background: #81d4fa;
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+
+    /* Vertical glass highlight */
+    .highlight {
+      position: absolute;
+      top: 28px;
+      left: 16px;
+      width: 12px;
+      height: 175px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.1) 100%
+      );
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Floor shadow */
+    .shadow {
+      width: 150px;
+      height: 18px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 50%;
+      margin-top: -6px;
+      filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cork"></div>
+    <div class="lip"></div>
+    <div class="neck"></div>
+    <div class="body">
+      <div class="liquid"></div>
+      <div class="highlight"></div>
+    </div>
+    <div class="shadow"></div>
+  </div>
+</body>
+</html>
